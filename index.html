@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студенческий фестиваль</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка с подсказкой (Пожелание заказчика 1) -->
+    <header class="main-header">
+        <h1>Программа фестиваля</h1>
+        <div class="hint-box">
+            👋   Привет! Выбери направление, нажми «Добавить», чтобы собрать своё расписание.
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- Левая колонка: События -->
+        <main class="events-section">
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterEvents('all')">Все</button>
+                <button class="filter-btn" onclick="filterEvents('Frontend')">Frontend</button>
+                <button class="filter-btn" onclick="filterEvents('Backend')">Backend</button>
+                <button class="filter-btn" onclick="filterEvents('Design')">Design</button>
+            </div>
+            
+            <!-- Сюда JS будет вставлять карточки -->
+            <div id="events-container" class="events-grid"></div>
+        </main>
+
+        <!-- Правая колонка: Расписание -->
+        <aside class="schedule-section">
+            <h2>Моё расписание</h2>
+            
+            <!-- Изюминка (Пожелание 4) -->
+            <button id="magic-btn" class="magic-btn">✨   Собрать идеальный день</button>
+            
+            <!-- Блок для ошибок -->
+            <div id="error-box" class="error-box" style="display: none;"></div>
+            
+            <!-- Список выбранных событий -->
+            <ul id="schedule-list" class="schedule-list">
+                <li class="empty-msg">Пока ничего не выбрано</li>
+            </ul>
+
+            <!-- Итог (Пожелание 3) -->
+            <div class="summary-box">
+                <p id="summary-text">Здесь появится текст для копирования.</p>
+                <button id="copy-btn" class="copy-btn">Скопировать текст</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
